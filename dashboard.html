@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h2>Dashboard Peminjam</h2>
+
+<p id="status"></p>
+
+<input id="jumlah" type="number" placeholder="Jumlah Pinjaman">
+<button id="ajukan" onclick="ajukan()">Ajukan Pinjaman</button>
+
+<hr>
+<h3>Data Pinjaman</h3>
+<div id="data"></div>
+
+<script src="js/app.js"></script>
+<script>
+cekStatus();
+loadPinjaman();
+</script>
+
+</body>
+</html>
+
+<script>
+if(!localStorage.getItem("id_peminjam")){
+    location.href="index.html";
+}
+</script>
+
+<h3>Notifikasi</h3>
+<ul id="notif"></ul>
+
+<script>
+fetch("api/get_notifikasi.php?id="+localStorage.getItem("id_peminjam"))
+.then(res=>res.json())
+.then(d=>{
+    let h="";
+    d.forEach(n=>{
+        h+=`<li style="color:green">${n.pesan}</li>`;
+    });
+    notif.innerHTML=h;
+});
+</script>
+
+

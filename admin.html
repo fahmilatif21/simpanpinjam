@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Simpan Pinjam</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h2>Dashboard Admin</h2>
+
+<h3>Data Pinjaman</h3>
+<table border="1" cellpadding="5">
+<thead>
+<tr>
+    <th>ID</th>
+    <th>Nama</th>
+    <th>Jumlah</th>
+    <th>Status</th>
+    <th>Pembayaran</th>
+</tr>
+</thead>
+<tbody id="tabel"></tbody>
+</table>
+
+<script src="js/app.js"></script>
+<script>
+loadAllPinjaman();
+</script>
+
+</body>
+</html>
+
+<script>
+if(!localStorage.getItem("admin")){
+    location.href="admin_login.html";
+}
+</script>
